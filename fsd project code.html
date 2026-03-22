@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResumeForge — Design Templates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+:root {
+  --bg: #0f0e11;
+  --surface: #1a1820;
+  --surface2: #221f2a;
+  --border: #2e2b38;
+  --accent: #c8a96e;
+  --accent2: #e8c88a;
+  --text: #f0ecf8;
+  --text-muted: #8a8299;
+  --text-soft: #c4bdd6;
+  --danger: #e06b6b;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --ff-display: 'Playfair Display', serif;
+  --ff-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--ff-body); line-height: 1.6; min-height: 100vh; }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,14,17,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #0f0e11;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+.logo-text {
+  font-family: var(--ff-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.tagline {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+}
+.header-spacer { flex: 1; }
+
+.design-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200,169,110,0.1);
+  border: 1px solid rgba(200,169,110,0.3);
+  color: var(--accent);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.design-selector-btn:hover {
+  background: rgba(200,169,110,0.18);
+  border-color: var(--accent);
+}
+
+.design-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+.design-modal.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.design-modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 900px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.design-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+.design-modal-header h2 {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.design-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.design-close-btn:hover { color: var(--text); }
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 24px;
+}
+.design-card {
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.design-card:hover {
+  border-color: var(--accent);
+  background: rgba(200,169,110,0.06);
+  transform: translateY(-4px);
+}
+.design-card.selected {
+  border-color: var(--accent);
+  background: rgba(200,169,110,0.12);
+}
+
+.design-preview {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  position: relative;
+}
+
+.design-info {
+  padding: 16px;
+}
+.design-info h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.design-info p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.design-select-btn {
+  width: 100%;
+  padding: 8px;
+  background: rgba(200,169,110,0.2);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.design-select-btn:hover {
+  background: rgba(200,169,110,0.3);
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  min-height: calc(100vh - 57px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.form-panel {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 28px 24px 40px;
+  overflow-y: auto;
+  max-height: calc(100vh - 57px);
+  position: sticky;
+  top: 57px;
+}
+
+.form-section {
+  margin-bottom: 28px;
+  padding: 22px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sec-num {
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: rgba(200,169,110,0.12);
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+.section-header h2 {
+  font-family: var(--ff-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.photo-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.photo-preview-wrap {
+  width: 90px;
+  height: 110px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  position: relative;
+}
+.photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-preview.hidden { display: none; }
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.photo-placeholder.hidden { display: none; }
+
+.upload-btn {
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: rgba(200,169,110,0.1);
+  border: 1px solid rgba(200,169,110,0.3);
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.upload-btn:hover { background: rgba(200,169,110,0.18); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+select,
+textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-size: 0.85rem;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200,169,110,0.12);
+}
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+textarea { resize: vertical; min-height: 80px; }
+
+.dynamic-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.dynamic-entry .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dynamic-entry .field.full { grid-column: 1 / -1; }
+
+.remove-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(224,107,107,0.12);
+  border: 1px solid rgba(224,107,107,0.25);
+  color: var(--danger);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+.remove-btn:hover { background: rgba(224,107,107,0.25); }
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  width: 100%;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+.add-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.form-actions { margin-top: 12px; }
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #0f0e11;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(200,169,110,0.3);
+}
+.download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,169,110,0.4); }
+
+.preview-panel {
+  background: #e8e4de;
+  padding: 32px;
+  overflow-y: auto;
+  max-height: calc(100vh - 57px);
+}
+.preview-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #8a8070;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.resume-paper {
+  background: #ffffff;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 52px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  border-radius: 2px;
+  color: #1a1a2e;
+  min-height: 297mm;
+}
+
+/* ===== TEMPLATE 1: CLASSIC ===== */
+.resume-paper.template-classic {
+  font-family: 'Georgia', serif;
+}
+.template-classic .r-name {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+.template-classic .r-header {
+  border-bottom: 3px solid #1a1a2e;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.template-classic .r-contact {
+  font-size: 0.78rem;
+  color: #555;
+}
+.template-classic .r-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  border-bottom: 2px solid #1a1a2e;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== TEMPLATE 2: MODERN ===== */
+.resume-paper.template-modern {
+  font-family: 'Inter', sans-serif;
+}
+.template-modern .r-name {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.template-modern .r-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ffffff;
+  padding: 28px;
+  margin: -48px -52px 24px -52px;
+  border-bottom: none;
+}
+.template-modern .r-contact {
+  font-size: 0.78rem;
+  color: #ecf0f1;
+}
+.template-modern .r-links a {
+  color: #ecf0f1;
+  text-decoration: none;
+}
+.template-modern .r-section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+/* ===== TEMPLATE 3: CREATIVE ===== */
+.resume-paper.template-creative {
+  font-family: 'Merriweather', serif;
+}
+.template-creative .r-name {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #d4145a;
+  margin-bottom: 6px;
+}
+.template-creative .r-header {
+  border-left: 5px solid #d4145a;
+  padding-left: 20px;
+  margin-bottom: 24px;
+  border-bottom: none;
+}
+.template-creative .r-contact {
+  font-size: 0.78rem;
+  color: #666;
+}
+.template-creative .r-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #d4145a;
+  border-bottom: none;
+  border-left: 4px solid #d4145a;
+  padding-left: 12px;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+/* ===== TEMPLATE 4: MINIMAL ===== */
+.resume-paper.template-minimal {
+  font-family: 'Inter', sans-serif;
+  padding: 40px 48px;
+}
+.template-minimal .r-name {
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+.template-minimal .r-header {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.template-minimal .r-contact {
+  font-size: 0.75rem;
+  color: #666;
+  gap: 12px;
+}
+.template-minimal .r-section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #222;
+  border-bottom: none;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== TEMPLATE 5: PROFESSIONAL ===== */
+.resume-paper.template-professional {
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+.template-professional .r-name {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #1f4788;
+  margin-bottom: 4px;
+}
+.template-professional .r-header {
+  background: #f8f9fa;
+  padding: 24px;
+  margin: -48px -52px 20px -52px;
+  border-bottom: 3px solid #1f4788;
+}
+.template-professional .r-contact {
+  font-size: 0.78rem;
+  color: #555;
+}
+.template-professional .r-section-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1f4788;
+  border-bottom: 2px solid #1f4788;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Common resume styles */
+.r-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.r-header-left { flex: 1; }
+.r-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.78rem; }
+.r-links a { color: #2563eb; text-decoration: none; }
+.r-links a:hover { text-decoration: underline; }
+.r-photo-wrap { width: 88px; height: 108px; border-radius: 4px; overflow: hidden; border: 2px solid #e0dbd0; flex-shrink: 0; }
+.r-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.r-section { margin-bottom: 18px; page-break-inside: avoid; }
+.r-objective-text { font-size: 0.83rem; line-height: 1.7; color: #333; }
+.r-skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.r-skill-tag { background: #f5f0e8; border: 1px solid #d4c9a8; color: #3a3020; padding: 3px 10px; border-radius: 3px; font-size: 0.75rem; font-weight: 500; }
+.r-edu-item { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f0ece4; }
+.r-edu-item:last-child { border-bottom: none; }
+.r-edu-degree { font-size: 0.88rem; font-weight: 600; color: #1a1a2e; }
+.r-edu-college { font-size: 0.82rem; color: #555; margin-top: 1px; }
+.r-edu-meta { display: flex; gap: 16px; font-size: 0.76rem; color: #777; margin-top: 3px; }
+.r-exp-item { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #f0ece4; }
+.r-exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.r-exp-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.r-exp-position { font-size: 0.88rem; font-weight: 700; color: #1a1a2e; }
+.r-exp-company { font-size: 0.82rem; color: #555; margin-top: 2px; }
+.r-exp-duration { font-size: 0.76rem; color: #999; margin-top: 3px; }
+.r-exp-desc { font-size: 0.8rem; color: #444; line-height: 1.6; margin-top: 4px; }
+.r-proj-item { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #f0ece4; }
+.r-proj-item:last-child { border-bottom: none; }
+.r-proj-title { font-size: 0.88rem; font-weight: 700; color: #1a1a2e; }
+.r-proj-tech { font-size: 0.76rem; color: #c8a96e; font-weight: 600; margin: 3px 0; }
+.r-proj-desc { font-size: 0.8rem; color: #444; line-height: 1.6; }
+.r-cert-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0ece4; font-size: 0.82rem; }
+.r-cert-item:last-child { border-bottom: none; }
+.r-cert-name { font-weight: 600; color: #1a1a2e; }
+.r-cert-org { color: #666; font-size: 0.78rem; }
+.r-cert-year { color: #999; font-size: 0.75rem; }
+
+@media (max-width: 1000px) {
+  .app-layout { grid-template-columns: 1fr; }
+  .form-panel { position: static; border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+@media (max-width: 600px) {
+  .tagline { display: none; }
+  .form-panel { padding: 16px 12px 32px; }
+  .preview-panel { padding: 16px; }
+  .resume-paper { padding: 28px 24px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .dynamic-entry .entry-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: white; }
+  .r-section { page-break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-mark">RF</span>
+      <span class="logo-text">ResumeForge</span>
+    </div>
+    <p class="tagline">Craft your professional narrative</p>
+    <div class="header-spacer"></div>
+    <button id="design-selector-btn" class="design-selector-btn" title="Change resume design">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Design
+    </button>
+  </div>
+</header>
+
+<!-- Design Selection Modal -->
+<div id="design-modal" class="design-modal hidden">
+  <div class="design-modal-content">
+    <div class="design-modal-header">
+      <h2>Choose Resume Design</h2>
+      <button id="design-close" class="design-close-btn">✕</button>
+    </div>
+    <div class="design-grid">
+      <!-- Classic Design -->
+      <div class="design-card" data-design="classic">
+        <div class="design-preview" style="background: linear-gradient(135deg, #f5f5dc 0%, #f0e68c 100%);">
+          <span>📄</span>
+        </div>
+        <div class="design-info">
+          <h3>Classic</h3>
+          <p>Timeless and professional. Traditional serif fonts with clean lines.</p>
+          <button class="design-select-btn">Select Design</button>
+        </div>
+      </div>
+
+      <!-- Modern Design -->
+      <div class="design-card" data-design="modern">
+        <div class="design-preview" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; font-weight: bold;">
+          <span>⚡</span>
+        </div>
+        <div class="design-info">
+          <h3>Modern</h3>
+          <p>Contemporary design with colored header. Perfect for tech roles.</p>
+          <button class="design-select-btn">Select Design</button>
+        </div>
+      </div>
+
+      <!-- Creative Design -->
+      <div class="design-card" data-design="creative">
+        <div class="design-preview" style="background: linear-gradient(135deg, #ffe5ec 0%, #ffccdd 100%); color: #d4145a;">
+          <span>🎨</span>
+        </div>
+        <div class="design-info">
+          <h3>Creative</h3>
+          <p>Bold accent colors and modern serif. Great for designers and creatives.</p>
+          <button class="design-select-btn">Select Design</button>
+        </div>
+      </div>
+
+      <!-- Minimal Design -->
+      <div class="design-card" data-design="minimal">
+        <div class="design-preview" style="background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%); color: #222;">
+          <span>⚪</span>
+        </div>
+        <div class="design-info">
+          <h3>Minimal</h3>
+          <p>Clean and simple. Minimal decoration for maximum readability.</p>
+          <button class="design-select-btn">Select Design</button>
+        </div>
+      </div>
+
+      <!-- Professional Design -->
+      <div class="design-card" data-design="professional">
+        <div class="design-preview" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); color: #1f4788;">
+          <span>💼</span>
+        </div>
+        <div class="design-info">
+          <h3>Professional</h3>
+          <p>Corporate style with blue accents. Ideal for business professionals.</p>
+          <button class="design-select-btn">Select Design</button>
+        </div>
+      </div>
+
+      <!-- Elegant Design -->
+      <div class="design-card" data-design="elegant">
+        <div class="design-preview" style="background: linear-gradient(135deg, #fdf9f3 0%, #ede7df 100%); border-left: 4px solid #d4af37;">
+          <span>✨</span>
+        </div>
+        <div class="design-info">
+          <h3>Elegant</h3>
+          <p>Sophisticated with gold accents. Premium look for executives.</p>
+          <button class="design-select-btn">Select Design</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="app-layout">
+  <!-- LEFT: FORM PANEL -->
+  <aside class="form-panel">
+    <!-- Personal Info -->
+    <section class="form-section">
+      <div class="section-header">
+        <span class="sec-num">01</span>
+        <h2>Personal Information</h2>
+      </div>
+
+      <div class="photo-upload-area">
+        <div class="photo-preview-wrap">
+          <img id="photo-preview" src="" alt="Profile" class="photo-preview hidden" />
+          <div class="photo-placeholder" id="photo-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Upload Photo</span>
+          </div>
+        </div>
+        <label class="upload-btn" for="photo-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Choose Photo
+        </label>
+        <input type="file" id="photo-input" accept="image/*" hidden />
+      </div>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label for="fullname">Full Name <span style="color: var(--danger);">*</span></label>
+          <input type="text" id="fullname" placeholder="John Doe" />
+        </div>
+        <div class="field">
+          <label for="email">Email <span style="color: var(--danger);">*</span></label>
+          <input type="email" id="email" placeholder="john@example.com" />
+        </div>
+        <div class="field">
+          <label for="mobile">Mobile <span style="color: var(--danger);">*</span></label>
+          <input type="tel" id="mobile" placeholder="+1 (555) 123-4567" />
+        </div>
+        <div class="field">
+          <label for="linkedin">LinkedIn</label>
+          <input type="url" id="linkedin" placeholder="linkedin.com/in/username" />
+        </div>
+        <div class="field">
+          <label for="github">GitHub</label>
+          <input type="url" id="github" placeholder="github.com/username" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Objective -->
+    <section class="form-section">
+      <div class="section-header">
+        <span class="sec-num">02</span>
+        <h2>Objective</h2>
+      </div>
+      <div class="field full">
+        <label for="objective">Career Objective</label>
+        <textarea id="objective" rows="4" placeholder="Write your professional objective..."></textarea>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="form-section">
+      <div class="section-header">
+        <span class="sec-num">03</span>
+        <h2>Skills</h2>
+      </div>
+      <div class="field full">
+        <label for="skills">Skills <small>(comma-separated)</small></label>
+        <input type="text" id="skills" placeholder="JavaScript, React, Python, SQL…" />
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="form-section">
+      <div class="section-header">
+        <span class="sec-num">04</span>
+        <h2>Education</h2>
+      </div>
+      <div id="education-list"></div>
+      <button class="add-btn" id="add-education">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Education
+      </button>
+    </section>
+
+    <!-- Projects -->
+    <section class="form-section">
+      <div class="section-header">
+        <span class="sec-num">05</span>
+        <h2>Experience</h2>
+      </div>
+      <div id="experience-list"></div>
+      <button class="add-btn" id="add-experience">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Experience
+      </button>
+    </section>
+
+    <!-- Projects -->
+    <section class="form-section">
+      <div class="section-header">
+        <span class="sec-num">06</span>
+        <h2>Projects</h2>
+      </div>
+      <div id="projects-list"></div>
+      <button class="add-btn" id="add-project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Project
+      </button>
+    </section>
+
+    <!-- Certifications -->
+    <section class="form-section">
+      <div class="section-header">
+        <span class="sec-num">07</span>
+        <h2>Certifications</h2>
+      </div>
+      <div id="certs-list"></div>
+      <button class="add-btn" id="add-cert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Certification
+      </button>
+    </section>
+
+    <div class="form-actions">
+      <button id="download-btn" class="download-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </aside>
+
+  <!-- RIGHT: PREVIEW PANEL -->
+  <div class="preview-panel">
+    <div class="preview-label">Live Preview</div>
+    <div class="resume-paper template-classic" id="resume-preview">
+      <div class="r-header" id="r-header">
+        <div class="r-header-left">
+          <h1 class="r-name" id="r-name">Your Name</h1>
+          <div class="r-contact" id="r-contact"></div>
+          <div class="r-links" id="r-links"></div>
+        </div>
+        <div class="r-photo-wrap" id="r-photo-wrap" style="display:none;">
+          <img id="r-photo" src="" alt="Profile Photo" />
+        </div>
+      </div>
+
+      <div class="r-section" id="r-objective-sec" style="display:none;">
+        <div class="r-section-title">Objective</div>
+        <p class="r-objective-text" id="r-objective-text"></p>
+      </div>
+
+      <div class="r-section" id="r-skills-sec" style="display:none;">
+        <div class="r-section-title">Skills</div>
+        <div class="r-skills-wrap" id="r-skills-wrap"></div>
+      </div>
+
+      <div class="r-section" id="r-exp-sec" style="display:none;">
+        <div class="r-section-title">Experience</div>
+        <div id="r-exp-list"></div>
+      </div>
+
+      <div class="r-section" id="r-edu-sec" style="display:none;">
+        <div class="r-section-title">Education</div>
+        <div id="r-edu-list"></div>
+      </div>
+
+      <div class="r-section" id="r-proj-sec" style="display:none;">
+        <div class="r-section-title">Projects</div>
+        <div id="r-proj-list"></div>
+      </div>
+
+      <div class="r-section" id="r-cert-sec" style="display:none;">
+        <div class="r-section-title">Certifications</div>
+        <div id="r-cert-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+
+const state = {
+  photo: null,
+  education: [],
+  experience: [],
+  projects: [],
+  certs: [],
+  eduCounter: 0,
+  expCounter: 0,
+  projCounter: 0,
+  certCounter: 0,
+  currentDesign: 'classic'
+};
+
+const $ = (id) => document.getElementById(id);
+const val = (id) => $(id) ? $(id).value.trim() : "";
+const esc = (str) => {
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+};
+const normalizeUrl = (url) => {
+  if (!url) return "";
+  return url.startsWith("http://") || url.startsWith("https://") ? url : "https://" + url;
+};
+
+let debounceTimer;
+function scheduleUpdate() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(updatePreview, 60);
+}
+
+/* ===== DESIGN SELECTION ===== */
+$("design-selector-btn").addEventListener("click", () => {
+  const modal = $("design-modal");
+  if (modal.classList.contains("hidden")) {
+    modal.classList.remove("hidden");
+  } else {
+    modal.classList.add("hidden");
+  }
+});
+
+$("design-close").addEventListener("click", () => {
+  $("design-modal").classList.add("hidden");
+});
+
+$("design-modal").addEventListener("click", (e) => {
+  if (e.target === $("design-modal")) {
+    $("design-modal").classList.add("hidden");
+  }
+});
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".design-select-btn");
+  if (btn) {
+    const card = btn.closest(".design-card");
+    const design = card.dataset.design;
+    
+    document.querySelectorAll(".design-card").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    
+    state.currentDesign = design;
+    const resume = $("resume-preview");
+    resume.className = `resume-paper template-${design}`;
+    
+    $("design-modal").classList.add("hidden");
+    updatePreview();
+  }
+});
+
+/* ===== PHOTO UPLOAD ===== */
+$("photo-input").addEventListener("change", function () {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    state.photo = e.target.result;
+    const prev = $("photo-preview");
+    const placeholder = $("photo-placeholder");
+    prev.src = state.photo;
+    prev.classList.remove("hidden");
+    placeholder.classList.add("hidden");
+    updatePreview();
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ===== PERSONAL INFO ===== */
+["fullname", "email", "mobile", "linkedin", "github", "objective", "skills"].forEach((id) => {
+  const el = $(id);
+  if (el) el.addEventListener("input", scheduleUpdate);
+});
+
+/* ===== EDUCATION ===== */
+function createEducationEntry() {
+  const id = ++state.eduCounter;
+  state.education.push(id);
+  const wrap = document.createElement("div");
+  wrap.className = "dynamic-entry";
+  wrap.dataset.id = id;
+  wrap.innerHTML = `
+    <button class="remove-btn" data-section="education" data-id="${id}" title="Remove">✕</button>
+    <div class="entry-grid">
+      <div class="field full"><label>Degree</label><input type="text" class="edu-degree" data-id="${id}" /></div>
+      <div class="field full"><label>College / University</label><input type="text" class="edu-college" data-id="${id}" /></div>
+      <div class="field"><label>Year</label><input type="text" class="edu-year" data-id="${id}" /></div>
+      <div class="field"><label>Score Type</label><select class="edu-score-type" data-id="${id}"><option value="">—Select—</option><option value="CGPA">CGPA</option><option value="Percentage">Percentage</option></select></div>
+      <div class="field full"><label>Score Value</label><input type="number" class="edu-score-val" data-id="${id}" step="0.01" min="0" /></div>
+    </div>`;
+  $("education-list").appendChild(wrap);
+  scheduleUpdate();
+}
+$("add-education").addEventListener("click", createEducationEntry);
+
+/* ===== EXPERIENCE ===== */
+function createExperienceEntry() {
+  const id = ++state.expCounter;
+  state.experience.push(id);
+  const wrap = document.createElement("div");
+  wrap.className = "dynamic-entry";
+  wrap.dataset.id = id;
+  wrap.innerHTML = `
+    <button class="remove-btn" data-section="experience" data-id="${id}" title="Remove">✕</button>
+    <div class="entry-grid">
+      <div class="field full"><label>Job Title</label><input type="text" class="exp-position" data-id="${id}" placeholder="Software Engineer" /></div>
+      <div class="field full"><label>Company</label><input type="text" class="exp-company" data-id="${id}" placeholder="Tech Corp Inc." /></div>
+      <div class="field"><label>Start Date</label><input type="text" class="exp-start" data-id="${id}" placeholder="Jan 2022" /></div>
+      <div class="field"><label>End Date</label><input type="text" class="exp-end" data-id="${id}" placeholder="Present" /></div>
+      <div class="field full"><label>Description</label><textarea class="exp-desc" data-id="${id}" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea></div>
+    </div>`;
+  $("experience-list").appendChild(wrap);
+  scheduleUpdate();
+}
+$("add-experience").addEventListener("click", createExperienceEntry);
+
+/* ===== PROJECTS ===== */
+function createProjectEntry() {
+  const id = ++state.projCounter;
+  state.projects.push(id);
+  const wrap = document.createElement("div");
+  wrap.className = "dynamic-entry";
+  wrap.dataset.id = id;
+  wrap.innerHTML = `
+    <button class="remove-btn" data-section="projects" data-id="${id}" title="Remove">✕</button>
+    <div class="entry-grid">
+      <div class="field full"><label>Project Title</label><input type="text" class="proj-title" data-id="${id}" /></div>
+      <div class="field full"><label>Technologies</label><input type="text" class="proj-tech" data-id="${id}" /></div>
+      <div class="field full"><label>Description</label><textarea class="proj-desc" data-id="${id}" rows="3"></textarea></div>
+      <div class="field full"><label>GitHub Link</label><input type="url" class="proj-gh" data-id="${id}" /></div>
+    </div>`;
+  $("projects-list").appendChild(wrap);
+  scheduleUpdate();
+}
+$("add-project").addEventListener("click", createProjectEntry);
+
+/* ===== CERTIFICATIONS ===== */
+function createCertEntry() {
+  const id = ++state.certCounter;
+  state.certs.push(id);
+  const wrap = document.createElement("div");
+  wrap.className = "dynamic-entry";
+  wrap.dataset.id = id;
+  wrap.innerHTML = `
+    <button class="remove-btn" data-section="certs" data-id="${id}" title="Remove">✕</button>
+    <div class="entry-grid">
+      <div class="field full"><label>Certification Name</label><input type="text" class="cert-name" data-id="${id}" /></div>
+      <div class="field"><label>Organization</label><input type="text" class="cert-org" data-id="${id}" /></div>
+      <div class="field"><label>Year</label><input type="text" class="cert-year" data-id="${id}" /></div>
+    </div>`;
+  $("certs-list").appendChild(wrap);
+  scheduleUpdate();
+}
+$("add-cert").addEventListener("click", createCertEntry);
+
+/* ===== REMOVE ENTRIES ===== */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".remove-btn");
+  if (!btn) return;
+  const section = btn.dataset.section;
+  const id = parseInt(btn.dataset.id, 10);
+  const entry = btn.closest(".dynamic-entry");
+  if (entry) entry.remove();
+  if (section === "education") state.education = state.education.filter((x) => x !== id);
+  if (section === "experience") state.experience = state.experience.filter((x) => x !== id);
+  if (section === "projects") state.projects = state.projects.filter((x) => x !== id);
+  if (section === "certs") state.certs = state.certs.filter((x) => x !== id);
+  scheduleUpdate();
+});
+
+["education-list", "experience-list", "projects-list", "certs-list"].forEach((listId) => {
+  const el = $(listId);
+  if (el) {
+    el.addEventListener("input", scheduleUpdate);
+    el.addEventListener("change", scheduleUpdate);
+  }
+});
+
+/* ===== READ DATA ===== */
+function readEducation() {
+  return Array.from(document.querySelectorAll("#education-list .dynamic-entry")).map((entry) => {
+    const id = entry.dataset.id;
+    return {
+      degree: entry.querySelector(`.edu-degree[data-id="${id}"]`)?.value.trim() || "",
+      college: entry.querySelector(`.edu-college[data-id="${id}"]`)?.value.trim() || "",
+      year: entry.querySelector(`.edu-year[data-id="${id}"]`)?.value.trim() || "",
+      scoreType: entry.querySelector(`.edu-score-type[data-id="${id}"]`)?.value || "",
+      scoreVal: entry.querySelector(`.edu-score-val[data-id="${id}"]`)?.value.trim() || "",
+    };
+  }).filter((e) => e.degree || e.college);
+}
+
+function readExperience() {
+  return Array.from(document.querySelectorAll("#experience-list .dynamic-entry")).map((entry) => {
+    const id = entry.dataset.id;
+    return {
+      position: entry.querySelector(`.exp-position[data-id="${id}"]`)?.value.trim() || "",
+      company: entry.querySelector(`.exp-company[data-id="${id}"]`)?.value.trim() || "",
+      start: entry.querySelector(`.exp-start[data-id="${id}"]`)?.value.trim() || "",
+      end: entry.querySelector(`.exp-end[data-id="${id}"]`)?.value.trim() || "",
+      desc: entry.querySelector(`.exp-desc[data-id="${id}"]`)?.value.trim() || "",
+    };
+  }).filter((e) => e.position || e.company);
+}
+
+function readProjects() {
+  return Array.from(document.querySelectorAll("#projects-list .dynamic-entry")).map((entry) => {
+    const id = entry.dataset.id;
+    return {
+      title: entry.querySelector(`.proj-title[data-id="${id}"]`)?.value.trim() || "",
+      tech: entry.querySelector(`.proj-tech[data-id="${id}"]`)?.value.trim() || "",
+      desc: entry.querySelector(`.proj-desc[data-id="${id}"]`)?.value.trim() || "",
+      gh: entry.querySelector(`.proj-gh[data-id="${id}"]`)?.value.trim() || "",
+    };
+  }).filter((p) => p.title);
+}
+
+function readCerts() {
+  return Array.from(document.querySelectorAll("#certs-list .dynamic-entry")).map((entry) => {
+    const id = entry.dataset.id;
+    return {
+      name: entry.querySelector(`.cert-name[data-id="${id}"]`)?.value.trim() || "",
+      org: entry.querySelector(`.cert-org[data-id="${id}"]`)?.value.trim() || "",
+      year: entry.querySelector(`.cert-year[data-id="${id}"]`)?.value.trim() || "",
+    };
+  }).filter((c) => c.name);
+}
+
+function buildScore(type, val) {
+  if (!type || !val) return "";
+  if (type === "CGPA") return `CGPA: ${val}`;
+  if (type === "Percentage") return `Percentage: ${val}%`;
+  return "";
+}
+
+/* ===== UPDATE PREVIEW ===== */
+function updatePreview() {
+  const name = val("fullname");
+  const email = val("email");
+  const mobile = val("mobile");
+  const linkedin = val("linkedin");
+  const github = val("github");
+
+  $("r-name").textContent = name || "Your Name";
+
+  const contactEl = $("r-contact");
+  contactEl.innerHTML = "";
+  if (email) contactEl.innerHTML += `<span>✉ ${esc(email)}</span>`;
+  if (mobile) contactEl.innerHTML += `<span>📞 ${esc(mobile)}</span>`;
+
+  const linksEl = $("r-links");
+  linksEl.innerHTML = "";
+  if (linkedin) linksEl.innerHTML += `<a href="${esc(normalizeUrl(linkedin))}" target="_blank">🔗 ${esc(linkedin)}</a>`;
+  if (github) linksEl.innerHTML += `<a href="${esc(normalizeUrl(github))}" target="_blank">💻 ${esc(github)}</a>`;
+
+  const rPhoto = $("r-photo");
+  const photoWrap = $("r-photo-wrap");
+  if (state.photo) {
+    rPhoto.src = state.photo;
+    photoWrap.style.display = "";
+  } else {
+    photoWrap.style.display = "none";
+  }
+
+  const objective = val("objective");
+  if (objective) {
+    $("r-objective-text").textContent = objective;
+    $("r-objective-sec").style.display = "";
+  } else {
+    $("r-objective-sec").style.display = "none";
+  }
+
+  const skillsRaw = val("skills");
+  if (skillsRaw) {
+    const tags = skillsRaw.split(",").map((s) => s.trim()).filter(Boolean);
+    if (tags.length) {
+      $("r-skills-wrap").innerHTML = tags.map((t) => `<span class="r-skill-tag">${esc(t)}</span>`).join("");
+      $("r-skills-sec").style.display = "";
+    } else {
+      $("r-skills-sec").style.display = "none";
+    }
+  } else {
+    $("r-skills-sec").style.display = "none";
+  }
+
+  const eduData = readEducation();
+  if (eduData.length) {
+    $("r-edu-list").innerHTML = eduData.map((e) => {
+      const score = buildScore(e.scoreType, e.scoreVal);
+      return `
+        <div class="r-edu-item">
+          <div class="r-edu-degree">${esc(e.degree)}</div>
+          <div class="r-edu-college">${esc(e.college)}</div>
+          <div class="r-edu-meta">
+            ${e.year ? `<span>📅 ${esc(e.year)}</span>` : ""}
+            ${score ? `<span>🎓 ${esc(score)}</span>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+    $("r-edu-sec").style.display = "";
+  } else {
+    $("r-edu-sec").style.display = "none";
+  }
+
+  const expData = readExperience();
+  if (expData.length) {
+    $("r-exp-list").innerHTML = expData.map((e) => {
+      const duration = e.start || e.end ? `${e.start} - ${e.end}` : "";
+      return `
+        <div class="r-exp-item">
+          <div class="r-exp-title-row">
+            <span class="r-exp-position">${esc(e.position)}</span>
+          </div>
+          <div class="r-exp-company">${esc(e.company)}</div>
+          ${duration ? `<div class="r-exp-duration">📅 ${esc(duration)}</div>` : ""}
+          ${e.desc ? `<div class="r-exp-desc">${esc(e.desc)}</div>` : ""}
+        </div>`;
+    }).join("");
+    $("r-exp-sec").style.display = "";
+  } else {
+    $("r-exp-sec").style.display = "none";
+  }
+
+  const projData = readProjects();
+  if (projData.length) {
+    $("r-proj-list").innerHTML = projData.map((p) => {
+      const ghUrl = p.gh ? normalizeUrl(p.gh) : "";
+      return `
+        <div class="r-proj-item">
+          <div style="display: flex; justify-content: space-between;">
+            <span class="r-proj-title">${esc(p.title)}</span>
+            ${ghUrl ? `<a class="r-proj-gh" href="${esc(ghUrl)}" target="_blank">GitHub ↗</a>` : ""}
+          </div>
+          ${p.tech ? `<div class="r-proj-tech">${esc(p.tech)}</div>` : ""}
+          ${p.desc ? `<div class="r-proj-desc">${esc(p.desc)}</div>` : ""}
+        </div>`;
+    }).join("");
+    $("r-proj-sec").style.display = "";
+  } else {
+    $("r-proj-sec").style.display = "none";
+  }
+
+  const certData = readCerts();
+  if (certData.length) {
+    $("r-cert-list").innerHTML = certData.map((c) => `
+      <div class="r-cert-item">
+        <div>
+          <span class="r-cert-name">${esc(c.name)}</span>
+          ${c.org ? `<span class="r-cert-org"> — ${esc(c.org)}</span>` : ""}
+        </div>
+        ${c.year ? `<span class="r-cert-year">${esc(c.year)}</span>` : ""}
+      </div>`).join("");
+    $("r-cert-sec").style.display = "";
+  } else {
+    $("r-cert-sec").style.display = "none";
+  }
+}
+
+/* ===== PDF DOWNLOAD ===== */
+$("download-btn").addEventListener("click", () => {
+  const name = val("fullname");
+  const email = val("email");
+  const mobile = val("mobile");
+
+  if (!name || !email || !mobile) {
+    alert("Please fill in: Full Name, Email, Mobile");
+    return;
+  }
+
+  const btn = $("download-btn");
+  btn.textContent = "Generating PDF…";
+  btn.disabled = true;
+
+  const element = $("resume-preview");
+  const opt = {
+    margin: [10, 10, 10, 10],
+    filename: `${name.replace(/\s+/g, "_")}_Resume.pdf`,
+    image: { type: "jpeg", quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+    pagebreak: { mode: ["avoid-all", "css", "legacy"] },
+  };
+
+  html2pdf()
+    .set(opt)
+    .from(element)
+    .save()
+    .then(() => {
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download PDF`;
+      btn.disabled = false;
+    })
+    .catch(() => {
+      btn.innerHTML = "Download PDF";
+      btn.disabled = false;
+    });
+});
+
+updatePreview();
+</script>
+</body>
+</html>
